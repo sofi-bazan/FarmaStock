@@ -345,23 +345,33 @@ function logout() {
     setTimeout(() => {window.location.replace("/")}, 1000)
 }
 
-function buscarEnFDA() {
-    var nombreGenerico = openfda.generic_name ? openfda.generic_name[0] : nombre;
-    var advertenciaRaw = resultado.warnings ? resultado.warnings[0].substring(0, 200) + '...' : 'Sin advertencias registradas.';
+function traducir(texto) {
+    var url = 'https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=es&dt=t&q=' 
+              + encodeURIComponent(texto);
 
-    Promise.all([
-        traducir(nombreGenerico),
-        traducir(advertenciaRaw)
-    ]).then(function(traducciones) {
-        document.getElementById('fda-nombre-generico').innerHTML = '<strong>Nombre genérico:</strong> ' + traducciones[0];
-        document.getElementById('fda-advertencia').innerHTML = '<strong>Advertencia:</strong> ' + traducciones[1];
-        document.getElementById('fda-resultado').style.display = 'block';
-    });
+    return fetch(url)
+        .then(r => r.json())
+        .then(data => {
+            if (!data || !data[0]) return texto;
+            return data[0].map(i => i[0]).join('');
+        })
+        .catch(() => texto);
+}
+
+function buscarEnFDA() {
+
+    var nombre = document.getElementById("nombreMedicamento").value;
+
+    console.log("SE EJECUTA", nombre);
 
     if (!nombre) {
         alert('Primero escribí el nombre del medicamento.');
         return;
     }
+
+    // ocultar ambos al empezar
+    document.getElementById('fda-resultado').style.display = 'none';
+    document.getElementById('fda-error').style.display = 'none';
 
     var url = 'https://api.fda.gov/drug/label.json?search=openfda.generic_name:"' 
               + encodeURIComponent(nombre) + '"&limit=1';
@@ -372,42 +382,46 @@ function buscarEnFDA() {
             return response.json();
         })
         .then(function(data) {
+
+            if (!data.results || data.results.length === 0) {
+                throw new Error('Sin resultados');
+            }
+
             var resultado = data.results[0];
             var openfda   = resultado.openfda || {};
 
-            // Autocompletar campos
-            // Laboratorio: tomamos el primer fabricante si existe
-            if (openfda.manufacturer_name && openfda.manufacturer_name[0]) {
+            var nombreGenerico = openfda.generic_name ? openfda.generic_name[0] : nombre;
+            var advertenciaRaw = resultado.warnings 
+                ? resultado.warnings[0].substring(0, 200) + '...' 
+                : 'Sin advertencias registradas.';
+
+            if (openfda.manufacturer_name?.[0]) {
                 document.getElementById('labMed').value = openfda.manufacturer_name[0];
             }
 
-            // Categoría: usamos el product_type o substance_name como referencia
-            if (openfda.product_type && openfda.product_type[0]) {
+            if (openfda.product_type?.[0]) {
                 document.getElementById('catMed').value = openfda.product_type[0];
             }
 
-            // Mostrar panel informativo
-            var nombreGenerico = openfda.generic_name ? openfda.generic_name[0] : nombre;
-            var advertencia    = resultado.warnings ? resultado.warnings[0].substring(0, 200) + '...' : 'Sin advertencias registradas.';
+            console.log("DATOS FDA:", resultado);
+            return Promise.all([
+                traducir(nombreGenerico).catch(() => nombreGenerico),
+                traducir(advertenciaRaw).catch(() => advertenciaRaw)
+            ]);
+        })
+        .then(function(traducciones) {
 
-            document.getElementById('fda-nombre-generico').innerHTML = 
-                '<strong>Nombre genérico:</strong> ' + nombreGenerico;
-            document.getElementById('fda-advertencia').innerHTML = 
-                '<strong>Advertencia:</strong> ' + advertencia;
+            document.getElementById('fda-nombre-generico').innerHTML =
+                '<strong>Nombre genérico:</strong> ' + traducciones[0];
+
+            document.getElementById('fda-advertencia').innerHTML =
+                '<strong>Advertencia:</strong> ' + traducciones[1];
 
             document.getElementById('fda-resultado').style.display = 'block';
         })
-        .catch(function() {
-            // Si la API no encuentra el medicamento mostramos el error
+        .catch(function(error) {
+            console.log("ERROR:", error);
+            document.getElementById('fda-resultado').style.display = 'none';
             document.getElementById('fda-error').style.display = 'block';
         });
-}
-
-function traducir(texto) {
-    var url = 'https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=es&dt=t&q=' 
-              + encodeURIComponent(texto);
-    return fetch(url)
-        .then(r => r.json())
-        .then(data => data[0].map(i => i[0]).join(''))
-        .catch(() => texto);
 }
