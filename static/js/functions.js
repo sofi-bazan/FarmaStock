@@ -346,11 +346,17 @@ function logout() {
 }
 
 function buscarEnFDA() {
-    var nombre = document.getElementById('nombreMed').value.trim();
+    var nombreGenerico = openfda.generic_name ? openfda.generic_name[0] : nombre;
+    var advertenciaRaw = resultado.warnings ? resultado.warnings[0].substring(0, 200) + '...' : 'Sin advertencias registradas.';
 
-    // Ocultamos paneles anteriores
-    document.getElementById('fda-resultado').style.display = 'none';
-    document.getElementById('fda-error').style.display = 'none';
+    Promise.all([
+        traducir(nombreGenerico),
+        traducir(advertenciaRaw)
+    ]).then(function(traducciones) {
+        document.getElementById('fda-nombre-generico').innerHTML = '<strong>Nombre genérico:</strong> ' + traducciones[0];
+        document.getElementById('fda-advertencia').innerHTML = '<strong>Advertencia:</strong> ' + traducciones[1];
+        document.getElementById('fda-resultado').style.display = 'block';
+    });
 
     if (!nombre) {
         alert('Primero escribí el nombre del medicamento.');
@@ -369,7 +375,7 @@ function buscarEnFDA() {
             var resultado = data.results[0];
             var openfda   = resultado.openfda || {};
 
-            // --- Autocompletar campos ---
+            // Autocompletar campos
             // Laboratorio: tomamos el primer fabricante si existe
             if (openfda.manufacturer_name && openfda.manufacturer_name[0]) {
                 document.getElementById('labMed').value = openfda.manufacturer_name[0];
@@ -380,7 +386,7 @@ function buscarEnFDA() {
                 document.getElementById('catMed').value = openfda.product_type[0];
             }
 
-            // --- Mostrar panel informativo ---
+            // Mostrar panel informativo
             var nombreGenerico = openfda.generic_name ? openfda.generic_name[0] : nombre;
             var advertencia    = resultado.warnings ? resultado.warnings[0].substring(0, 200) + '...' : 'Sin advertencias registradas.';
 
@@ -395,4 +401,13 @@ function buscarEnFDA() {
             // Si la API no encuentra el medicamento mostramos el error
             document.getElementById('fda-error').style.display = 'block';
         });
+}
+
+function traducir(texto) {
+    var url = 'https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=es&dt=t&q=' 
+              + encodeURIComponent(texto);
+    return fetch(url)
+        .then(r => r.json())
+        .then(data => data[0].map(i => i[0]).join(''))
+        .catch(() => texto);
 }
