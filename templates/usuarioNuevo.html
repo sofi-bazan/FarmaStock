@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{url_for('static', filename='/css/styles.css')}}">
+	<script src="{{url_for('static', filename='/js/jquery-1.11.1.min.js')}}"></script>
+    <title>Crear Usuario</title>
+</head>
+<body>
+    <div class="login">
+        <form id="form_NewUsuario" method="post">
+            <div id="cambio">
+                <h2>CREAR USUARIO</h2>
+			    <p><input type="text" id="newUser" placeholder="Nombre Usuario" required></p>
+			    <p><input type="password" id="newPasswd" placeholder="Contraseña" required></p>
+                <p><input type="password" id="confirmPasswd" placeholder="Confirmar Contraseña" required></p>
+			    <p><button class="btn" type="button" onclick=verificarUsuario();>Crear</button> <button class="btn" type="button" onclick=borrar()>Borrar Datos</button> <button class="btn" type="button" onclick=volverLogin();>Volver</button></p>
+			    <p id="incorrecto"></p>
+            </div>
+            <script src="{{url_for('static', filename='/js/functions.js')}}"></script>
+	    </form>
+    </div>
+</body>
+</html>

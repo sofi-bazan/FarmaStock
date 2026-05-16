@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{url_for('static', filename='/css/styles.css')}}">
+    <script src="{{url_for('static', filename='/js/jquery-1.11.1.min.js')}}"></script>
+    <title>Valor Total - FarmaStock</title>
+    <style>
+        /* Ajuste específico para que la tabla sea legible */
+        .card-expandida {
+            max-width: 800px !important; /* Más ancho que el login */
+            width: 90%;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background-color: #fff;
+        }
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+            text-align: center;
+        }
+        th {
+            background-color: #f8f9fa;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <div class="menu-card card-expandida">
+            <h1 class="logo">FARMASTOCK</h1>
+            <h2>Valor Total del Inventario</h2>
+            
+            <div class="actions" style="margin-bottom: 20px;">
+                <button onclick="cargarPaginaValTotal()" class="btn">Actualizar Tabla</button>
+                <button onclick="volver()" class="btn" style="background-color: #ddd;">Volver</button>
+            </div>
+
+            <div id="contenedor-tabla" style="display: none;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nombre</th>
+                            <th>Cantidad</th>
+                            <th>P. Unitario</th>
+                            <th>Subtotal</th>
+                        </tr>
+                    </thead>
+                    <tbody id="cuerpo-tabla-total">
+                        </tbody>
+                </table>
+                
+                <div style="margin-top: 20px; padding: 15px; background-color: #eeffee; border-radius: 8px;">
+                    <p style="font-size: 1.4em; font-weight: bold; margin: 0;">
+                        TOTAL GENERAL: $<span id="monto-total">0.00</span>
+                    </p>
+                </div>
+            </div>
+            
+            <script src="{{url_for('static', filename='/js/functions.js')}}"></script>
+            
+            <script>
+                window.onload = function() {
+                    if (typeof valTotalMed === "function") {
+                        valTotalMed();
+                    } else {
+                        console.error("Error: La función valTotalMed no está definida en functions.js");
+                    }
+                };
+            </script>
+        </div>
+    </div>
+</body>
+</html>

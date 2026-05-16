@@ -1,0 +1,147 @@
+body {
+    font-family: sans-serif;
+    background-color: #d8ffd1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+.login {
+    background-color: #ffffff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    width: 380px;
+    text-align: center;
+}
+
+input{
+    display: block;
+    width: 80%;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 8px; 
+    box-sizing: border-box;
+    margin-bottom: 10px; 
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    color: #555;
+    font-size: 0.9em;
+}
+
+.btn {
+    background-color: #87ff72;
+    color: rgb(0, 0, 0);
+    padding: 10px 15px;
+    border: none;
+    border-radius: 9px;
+    cursor: pointer;
+    font-size: 1em;
+    width: 70%;
+    margin-bottom: 10px;
+}
+
+.btn:hover {
+    background-color: #53ff35;
+}
+
+:root {
+    --bg-color: #e6ffe6; 
+    --text-color: #333333;
+    --border-color: #dddddd; 
+    --logo-color: #66cc66; 
+}
+
+.main-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+}
+
+/* Estilos para la tarjeta del menú */
+.menu-card {
+    background-color: white;
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1); 
+    text-align: center;
+    width: 100%;
+    max-width: 380px;
+}
+
+/* Estilos del logo */
+.logo {
+    font-size: 2.5em;
+    font-weight: 700;
+    color: var(--logo-color);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 30px;
+    padding: 5px 15px; 
+    display: inline-block; 
+    border-radius: 5px;
+}
+
+/* Estilos de la navegación del menú */
+.menu-nav ul {
+    list-style: none; 
+    padding: 0;
+    margin: 0;
+}
+
+.menu-nav li {
+    margin-bottom: 15px;
+}
+
+.menu-button {
+    background-color: #ffffff;
+    display: block;
+    width: 100%;
+    padding: 12px 20px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-size: 1.1em;
+    font-weight: 600;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    border: none; 
+    cursor: pointer; 
+    box-sizing: border-box; 
+}
+
+.menu-button:hover {
+    background-color: lightgray; 
+    transform: translateY(-2px); 
+}
+
+/* Estilo específico para el botón de cerrar sesión */
+.menu-button.logout-button {
+    background-color: #ffffff;
+    margin-top: 28px;
+}
+
+.menu-button.logout-button:hover {
+    background-color: #c82333;
+    transform: translateY(-2px);
+}
+
+@keyframes parpadeo {
+  0% { opacity: 1; }
+  50% { opacity: 0.5; }
+  100% { opacity: 1; }
+}
+
+.alerta-critica {
+  animation: parpadeo 1.5s infinite;
+  font-size: 1.2em;
+}

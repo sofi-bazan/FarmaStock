@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{url_for('static', filename='/css/styles.css')}}">
+	<script src="{{url_for('static', filename='/js/jquery-1.11.1.min.js')}}"></script>
+    <title>Menu</title>
+</head>
+<body>
+    <div class="main-container">
+        <div class="menu-card">
+            <h1 class="logo">FARMASTOCK</h1>
+            <nav class="menu-nav">
+                <ul>
+                    <li><button type="button" class="menu-button" onclick=stock()>Consultar Stock</button></li>
+                    <li><button type="button" class="menu-button" onclick=cargarPaginaValTotal()>Valor Total de Medicamentos</button></li>
+                    <li><button type="button" class="menu-button" onclick=regMed()>Registrar Medicamento</button></li>
+                    <li><button type="button" class="menu-button logout-button" onclick=logout()>Cerrar Sesión</button></li>
+                </ul>
+            </nav>
+        </div>
+        <script src="{{url_for('static', filename='/js/functions.js')}}"></script>
+    </div>
+</body>
+</html>

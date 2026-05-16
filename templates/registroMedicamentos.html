@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{url_for('static', filename='/css/styles.css')}}">
+	<script src="{{url_for('static', filename='/js/jquery-1.11.1.min.js')}}"></script>
+    <title>Registro Medicamentos</title>
+</head>
+<body>
+    <div class="login" id="cambio">
+        <h1>Registrar Medicamento</h1>
+		<form id="form_login" method="post">
+
+            <!-- NOMBRE + BOTÓN FDA -->
+            <p style="display:flex; gap:8px; align-items:center;">
+                <input type="text" id="nombreMed" placeholder="Nombre (en inglés para buscar en FDA)" required style="flex:1;">
+                <button class="btn" type="button" onclick="buscarEnFDA()">Buscar en FDA</button>
+            </p>
+
+            <!-- PANEL DE RESULTADOS FDA (oculto hasta que se busque) -->
+            <div id="fda-resultado" style="display:none; background:#f0f8ff; border:1px solid #99c; border-radius:8px; padding:12px; margin-bottom:10px; font-size:13px;">
+                <strong>Información FDA:</strong>
+                <p id="fda-nombre-generico"></p>
+                <p id="fda-advertencia"></p>
+                <p style="color:#888; font-size:11px;">Fuente: OpenFDA (U.S. Food & Drug Administration)</p>
+            </div>
+
+            <!-- PANEL DE ERROR FDA (oculto hasta que haya error) -->
+            <div id="fda-error" style="display:none; background:#fff0f0; border:1px solid #f99; border-radius:8px; padding:10px; margin-bottom:10px; font-size:13px; color:red;">
+                ⚠️ No se encontró información en FDA para ese medicamento. Completá los campos manualmente.
+            </div>
+
+			<p><input type="number" id="precioMed" placeholder="Precio" required></p>
+			<p><input type="number" id="cantidadMed" placeholder="Cantidad a Ingresar" required></p>
+            <p><input type="number" id="stockMinMed" placeholder="Stock Mínimo" required></p>
+			<p>Fecha de Vencimiento: <input type="date" id="fechaVenMed" required></p>
+			<p>Lote: <input type="date" id="loteMed" required></p>
+			<p><input type="text" id="catMed" placeholder="Categoría" required></p>
+			<p><input type="text" id="provMed" placeholder="Proveedor" required></p>
+			<p><input type="text" id="labMed" placeholder="Laboratorio" required></p>
+			<p><input type="text" id="codBarMed" placeholder="Código de Barra" required></p>
+			<p>
+                <button class="btn" type="button" onclick=cargarDatosMed()>Cargar</button>
+                <button class="btn" type="button" onclick=volver()>Volver</button>
+            </p>
+			<p id="incorrecto"></p>
+			<script src="{{url_for('static', filename='/js/functions.js')}}"></script>
+		</form>
+	</div>
+</body>
+</html>

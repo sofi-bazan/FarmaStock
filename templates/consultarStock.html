@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Control de Stock - FarmaStock</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+    }
+
+    .container {
+      width: 80%;
+      margin: auto;
+      overflow: hidden;
+    }
+
+    h1 {
+      text-align: center;
+    }
+
+    .search-bar {
+      margin-bottom: 20px;
+    }
+
+    .tabla-inventario {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .tabla-inventario th,
+    .tabla-inventario td {
+      border: 1px solid #ddd;
+      padding: 8px;
+      text-align: left;
+    }
+
+    .tabla-inventario th {
+      background-color: #f2f2f2;
+    }
+
+    .actions {
+      margin-top: 20px;
+      text-align: center;
+    }
+
+    .alerts {
+      background-color: #fff3cd;
+      border: 1px solid #ffeeba;
+      color: #856404;
+      padding: 10px;
+      margin-top: 20px;
+    }
+
+    .btn {
+      border-radius: 10px;
+      border: none;
+      background-color: lightblue;
+      width: 180px;
+      height: 30px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h1 style="background-color: #ffffff; font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif; font-size: 45px;">Control de Stock</h1>
+
+    <div class="search-bar">
+      <label for="buscar">Buscar producto:</label>
+      <input type="text" id="buscar" name="buscar">
+      <label for="filtrar">Filtrar por:</label>
+      <select id="filtrar" name="filtrar">
+        <option value="nombre">Nombre</option>
+        <option value="vencimiento">Vencimiento</option>
+        <option value="stock">Stock</option>
+      </select>
+    </div>
+
+    <div id="tabla-inventario">
+        <table id="tablaMedicamentos">
+          <thead>
+              <tr>
+                  <th>ID</th>
+                  <th>Nombre</th>
+                  <th>Precio</th>
+                  <th>Stock Actual</th>
+                  <th>Stock Mínimo</th>
+                  <th>Vencimiento</th>
+                  <th>Lote</th>
+                  <th>Categoría</th>
+                  <th>Proveedor</th>
+                  <th>Cód. Barras</th>
+                  <th>Laboratorio</th>
+                  <th>Estado</th>
+              </tr>
+          </thead>
+          <tbody>
+          </tbody>
+        </table>
+    </div>
+
+    <div class="actions">
+      <button class="btn" onclick=volver()>Volver</button>
+      <button class="btn" onclick=editarMedicamento()>Modificar Medicamento</button>
+      <button class="btn" onclick=eliminarMedicamento()>Eliminar Medicamento</button>
+    </div>
+
+    <div class="alerts">
+      <p><strong>Alertas del Sistema:</strong></p>
+      <ul id="lista-alertas-dinamica">
+        {% if lista_alertas %}
+            {% for alerta in lista_alertas %}
+                <li style="color: {% if 'VENCIDO' in alerta or 'bajo' in alerta %} red {% else %} orange {% endif %};">
+                    {{ alerta }}
+                </li>
+            {% endfor %}
+        {% else %}
+            <li>No hay alertas pendientes. Todo está en orden.</li>
+        {% endif %}
+      </ul>
+    </div>
+  </div>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="{{url_for('static', filename='/js/functions.js')}}"></script>
+  <script>
+    window.onload = function() {
+        cargarTablaStock(); 
+    };
+</script>
+
+<dialog id="modalEditar" style="border:none; border-radius:15px; padding:20px; box-shadow: 0 4px 15px rgba(0,0,0,0.2); width: 450px;">
+    <h2 style="text-align: center;">Modificar Medicamento</h2>
+    <form id="formEditar">
+        <label>ID del Medicamento a modificar:</label>
+        <input type="number" id="edit-id-busqueda" placeholder="Ingrese ID exacto" style="width:100%; margin-bottom:15px; border: 1px solid #ccc; padding: 5px;">
+        
+        <hr>
+        <p style="font-size: 0.9em; color: #666;">Nuevos datos:</p>
+        
+        <label>Nombre:</label>
+        <input type="text" id="edit-nombre" style="width:100%; margin-bottom:10px;">
+        
+        <label>Precio:</label>
+        <input type="number" id="edit-precio" step="0.01" style="width:100%; margin-bottom:10px;">
+        
+        <label>Stock Actual:</label>
+        <input type="number" id="edit-stock" style="width:100%; margin-bottom:10px;">
+
+        <div style="text-align: center; margin-top: 15px;">
+            <button type="button" class="btn" onclick="enviarEdicion()" style="width: 45%; background-color: #87ff72;">Actualizar</button>
+            <button type="button" class="btn" onclick="document.getElementById('modalEditar').close()" style="width: 45%; background-color: lightcoral;">Cancelar</button>
+        </div>
+    </form>
+</dialog>
+
+<dialog id="modalEliminar" style="border:none; border-radius:15px; padding:20px; box-shadow: 0 4px 15px rgba(0,0,0,0.2); width: 400px;">
+    <h2 style="text-align: center; color: #d9534f;">Eliminar Medicamento</h2>
+    <p style="text-align: center;">Ingrese el ID del medicamento que desea eliminar permanentemente:</p>
+    
+    <form id="formEliminar">
+        <input type="number" id="delete-id" placeholder="ID del Medicamento" style="width:100%; margin-bottom:20px; padding: 10px; border: 1px solid #ccc; border-radius: 5px;">
+        
+        <div style="text-align: center;">
+            <button type="button" class="btn" onclick="confirmarEliminacion()" style="width: 45%; background-color: #ff7272;">Eliminar</button>
+            <button type="button" class="btn" onclick="document.getElementById('modalEliminar').close()" style="width: 45%; background-color: lightgrey;">Cancelar</button>
+        </div>
+    </form>
+</dialog>
+
+</body>
+</html>

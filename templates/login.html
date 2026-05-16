@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{url_for('static', filename='/css/styles.css')}}">
+	<script src="{{url_for('static', filename='/js/jquery-1.11.1.min.js')}}"></script>
+    <title>FARMASTOCK</title>
+</head>
+<body>
+    <div class="login">
+        <h1 class="logo">FARMASTOCK</h1>
+		<form id="form_login" method="post">
+			<p><input type="text" id="user" placeholder="Usuario" required></p>
+			<p><input type="password" id="passwd" placeholder="Contraseña" required></p>
+			<p><button class="btn" type="button" onclick=logueo();>Ingresar</button> <button class="btn" type="button" onclick=crearUsuario();>Crear Usuario</button></p>
+			<p id="incorrecto"></p>
+			<script src="{{url_for('static', filename='/js/functions.js')}}"></script>
+		</form>
+	</div>
+</body>
+</html>
