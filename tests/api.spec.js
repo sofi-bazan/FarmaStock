@@ -1,18 +1,3 @@
-// =============================================================
-// FarmaStock - Actividad 2: Dimensión 1 — Prueba de API pura
-// Archivo: tests/api.spec.js
-//
-// QUÉ HACE ESTE ARCHIVO:
-// En vez de abrir el navegador y hacer clic como un usuario,
-// acá le pegamos directamente al servidor Flask con peticiones
-// HTTP. Es como usar Postman pero automatizado en código.
-// Esto verifica que el BACKEND responda correctamente,
-// independientemente de cómo se vea la pantalla.
-//
-// CÓMO CORRER:
-//   npx playwright test tests/api.spec.js
-// =============================================================
-
 const { test, expect, request } = require('@playwright/test');
 
 // URL base del servidor Flask
@@ -20,16 +5,9 @@ const BASE_URL = 'http://localhost:5000';
 
 test.describe('Prueba de API — Endpoint /login de FarmaStock', () => {
 
-  // -----------------------------------------------------------
-  // TEST 1: Login exitoso via API
-  // Mandamos una petición POST a /login con credenciales válidas
-  // y verificamos que el servidor responda con "OK".
-  // Esto prueba el backend sin tocar el navegador.
-  // -----------------------------------------------------------
   test('API-01: Login exitoso devuelve mensaje OK', async ({ request }) => {
 
-    // Hacemos una petición POST al endpoint /login de Flask
-    // exactamente como lo haría el código JavaScript del frontend
+    // petición POST al endpoint /login de Flask exactamente como lo haría el código JavaScript del frontend
     const response = await request.post(`${BASE_URL}/login`, {
       data: {
         ajax_nombre: 'admin', 
@@ -48,12 +26,6 @@ test.describe('Prueba de API — Endpoint /login de FarmaStock', () => {
     expect(body.mensaje_devuelto).toBe('OK');
   });
 
-
-  // -----------------------------------------------------------
-  // TEST 2: Login fallido via API
-  // Mandamos credenciales incorrectas y verificamos que el
-  // servidor devuelva el mensaje de error correcto.
-  // -----------------------------------------------------------
   test('API-02: Login con credenciales incorrectas devuelve mensaje de error', async ({ request }) => {
 
     const response = await request.post(`${BASE_URL}/login`, {

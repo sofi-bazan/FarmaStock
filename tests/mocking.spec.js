@@ -1,27 +1,3 @@
-// =============================================================
-// FarmaStock - Actividad 2: Dimensión 2 — Prueba con Mocking
-// Archivo: tests/mocking.spec.js
-//
-// QUÉ ES EL MOCKING Y POR QUÉ LO USAMOS:
-// Mockear significa "fingir" una respuesta de red. En vez de
-// que el código llame a la API real de OpenFDA, Playwright
-// intercepta esa llamada y devuelve lo que nosotros le decimos.
-//
-// ¿Para qué sirve? Para probar situaciones que no podemos
-// controlar en el mundo real: que la API esté caída, que
-// devuelva un error 500, o que devuelva datos vacíos.
-// Sin mocking, no podríamos probar cómo reacciona nuestra
-// UI ante esas situaciones sin esperar a que realmente fallen.
-//
-// HERRAMIENTA: page.route() de Playwright
-// Esta función intercepta todas las peticiones de red que
-// coincidan con un patrón de URL, y nos permite responder
-// con lo que queramos.
-//
-// CÓMO CORRER:
-//   npx playwright test tests/mocking.spec.js
-// =============================================================
-
 const { test, expect } = require('@playwright/test');
 
 test.describe('Prueba con Mocking — API OpenFDA en FarmaStock', () => {
@@ -38,23 +14,10 @@ test.beforeEach(async ({ page }) => {
     await page.waitForSelector('#nombreMedicamento', { timeout: 8000 });
 });
 
-
-  // -----------------------------------------------------------
-  // TEST 1: Simular error 500 de OpenFDA
-  //
-  // ¿Qué pasa si OpenFDA tiene un problema interno?
-  // Este test intercepta la llamada a la API y devuelve un
-  // error 500 (error interno del servidor), verificando que
-  // nuestra UI muestre el panel rojo de error correctamente
-  // y no se rompa ni congele.
-  // -----------------------------------------------------------
   test('MOCK-01: Error 500 de OpenFDA muestra panel de error en la UI', async ({ page }) => {
 
-    // Interceptamos CUALQUIER petición a la URL de OpenFDA
-    // El ** al principio significa "cualquier dominio/protocolo"
     await page.route('**/api.fda.gov/**', async route => {
-      // En vez de dejar que llegue a la API real,
-      // respondemos nosotros con un error 500
+      // En vez de dejar que llegue a la API real, respondemos con un error 500
       await route.fulfill({
         status: 500,
         contentType: 'application/json',

@@ -1,7 +1,7 @@
 const { test, expect } = require('@playwright/test');
 
-const USUARIO_VALIDO   = 'admin';      // <-- reemplazá con tu usuario real
-const PASSWORD_VALIDO  = '1234';       // <-- reemplazá con tu contraseña real
+const USUARIO_VALIDO   = 'admin';     
+const PASSWORD_VALIDO  = '1234';  
 const USUARIO_INVALIDO = 'usuario_falso';
 const PASSWORD_INVALIDO = 'clave_incorrecta';
 
