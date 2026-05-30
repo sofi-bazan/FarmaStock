@@ -307,7 +307,7 @@ function regMed() {
 }
 
 function cargarDatosMed() {
-    datosMed = {'ajax_nombreMed':document.getElementById("nombreMed").value,
+    datosMed = {'ajax_nombreMed':document.getElementById("nombreMedicamento").value,
         'ajax_precioMed':document.getElementById("precioMed").value,
         'ajax_cantidadMed':document.getElementById("cantidadMed").value,
         'ajax_stockMinMed':document.getElementById("stockMinMed").value,
