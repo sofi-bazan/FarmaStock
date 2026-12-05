@@ -2,11 +2,15 @@ from flask import Flask, request, render_template, jsonify, session, redirect, u
 from datetime import datetime, date
 from flask_sqlalchemy import SQLAlchemy
 from clases.Medicamento import Medicamento
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
 
 app = Flask('__name__')
-app.secret_key = "llave"
+app.secret_key = os.getenv("SECRET_KEY")
 
-app.config['SQLALCHEMY_DATABASE_URI'] = 'mysql+pymysql://root:@localhost/farmastock'
+app.config['SQLALCHEMY_DATABASE_URI'] = os.getenv("DATABASE_URL")
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 
 db = SQLAlchemy(app)
