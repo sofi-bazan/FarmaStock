@@ -1,30 +1,24 @@
-# 💊 FarmaStock — Sistema de Gestión de Stock para Farmacias
+# FarmaStock — Sistema de Gestión de Stock para Farmacias
 
 Sistema web de gestión de inventario farmacéutico desarrollado como proyecto integrador de la materia **Metodología y Testing** — Instituto Tecnológico Universitario, Universidad Nacional de Cuyo.
 
 ---
 
-## 👥 Integrantes
+## Integrantes
 
 - Bazán, Sofía
 - Carrillo, Milagros
 - Méndez, Julián
 
----
-
-## 📋 Descripción
+## Descripción
 
 FarmaStock es una aplicación web que permite a una farmacia gestionar su stock de medicamentos de forma eficiente. El sistema automatiza el registro de productos, controla vencimientos y cantidades mínimas, y centraliza la información en una base de datos relacional. Incluye autenticación de usuarios, operaciones CRUD completas sobre medicamentos, cálculo del valor total del inventario e integración con la API pública de la FDA para autocompletar datos al registrar medicamentos.
 
----
-
-## 🛠️ Tecnologías Utilizadas
+## Tecnologías Utilizadas
 
 El backend está construido con **Python 3** usando el framework **Flask**, y se conecta a una base de datos **MySQL** a través de **SQLAlchemy** como ORM. El frontend usa **HTML**, **CSS** y **JavaScript** con **jQuery** para las llamadas AJAX. Las pruebas automatizadas están implementadas con **Playwright** sobre **Node.js**. La API externa integrada es **OpenFDA** (api.fda.gov), de acceso libre y sin clave.
 
----
-
-## 📁 Estructura del Proyecto
+## Estructura del Proyecto
 
 ```
 FarmaStock/
@@ -60,7 +54,7 @@ FarmaStock/
 
 ---
 
-## ⚙️ Instalación y Ejecución
+## Instalación y Ejecución
 
 ### Requisitos previos
 
@@ -107,7 +101,7 @@ Desde la pantalla de login, hacé clic en **"Crear Usuario"** y registrá tus cr
 
 ---
 
-## 🧪 Ejecutar las Pruebas Automatizadas
+## Ejecutar las Pruebas Automatizadas
 
 Con el servidor Flask corriendo en una terminal, abrí otra terminal y ejecutá:
 
@@ -128,6 +122,6 @@ npx playwright show-report
 
 ---
 
-## ✅ Funcionalidades Implementadas
+## Funcionalidades Implementadas
 
 El sistema cuenta con autenticación completa (registro e inicio de sesión con validación de credenciales), gestión de medicamentos con operaciones de alta, consulta, modificación y eliminación, visualización del stock con estado de cada producto (óptimo, stock bajo, próximo a vencer, vencido), cálculo del valor total del inventario, integración con la API de OpenFDA para autocompletar datos al registrar medicamentos, y una suite completa de pruebas automatizadas con Playwright.
